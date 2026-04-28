@@ -1154,6 +1154,8 @@ def main():
                     tmp = tmp[tmp["Device_Use"].isin(top_devices)]
 
                     if view_kind.startswith("Stacked bar"):
+                        # Filter out any rows with NaN in target_col to prevent plotly grouping errors
+                        tmp = tmp.dropna(subset=[target_col])
                         ctab = (
                             tmp.groupby(["Device_Use", target_col])
                             .size()
@@ -1214,6 +1216,8 @@ def main():
                     tmp = tmp[tmp["Daily_Internet_Use_Duration"].isin(top_dur)]
 
                     if view_kind.startswith("Stacked bar"):
+                        # Filter out any rows with NaN in target_col to prevent plotly grouping errors
+                        tmp = tmp.dropna(subset=[target_col])
                         ctab = (
                             tmp.groupby(["Daily_Internet_Use_Duration", target_col])
                             .size()
